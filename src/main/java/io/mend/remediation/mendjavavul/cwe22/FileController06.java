@@ -20,7 +20,18 @@ public class FileController06 {
   }
 
   private boolean innerDelete(String filename) {
-    File dictionaryFile = new File(BASE_DIRECTORY, filename);
+    File baseDir = new File(BASE_DIRECTORY);
+    File dictionaryFile = new File(baseDir, filename);
+    try {
+      String baseCanonical = baseDir.getCanonicalPath();
+      String fileCanonical = dictionaryFile.getCanonicalPath();
+      if (!fileCanonical.startsWith(baseCanonical + File.separator)) {
+        return false;
+      }
+    } catch (java.io.IOException e) {
+      return false;
+    }
     return dictionaryFile.delete();
+
   }
 }
