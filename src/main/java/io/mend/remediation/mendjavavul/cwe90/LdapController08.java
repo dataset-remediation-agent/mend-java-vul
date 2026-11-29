@@ -1,0 +1,45 @@
+package io.mend.remediation.mendjavavul.cwe90;
+import javax.naming.Context;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+import javax.naming.directory.DirContext;
+import javax.naming.directory.SearchControls;
+import javax.naming.directory.SearchResult;
+import javax.naming.NamingEnumeration;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.Hashtable;
+
+
+@RestController
+public class LdapController08 {
+  private static String getUsername(HttpServletRequest request) {
+    return request.getParameter("username");
+  }
+
+
+  @GetMapping("/LDAPController08")
+  public NamingEnumeration<SearchResult> search1(HttpServletRequest request, HttpServletResponse response)
+      throws Exception {
+    Hashtable<String, String> env = new Hashtable<>();
+    env.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.ldap.LdapCtxFactory");
+    env.put(Context.PROVIDER_URL, "ldap://localhost:389");
+    DirContext ctx = LDAPSetup.getDirContext(env);
+    if (ctx == null) {
+      return null;
+    }
+    return getSearchResultNamingEnumeration(request, ctx);
+  }
+  public static NamingEnumeration<SearchResult> getSearchResultNamingEnumeration(
+      HttpServletRequest request,
+      DirContext ctx)
+      throws Exception {
+    String cd = request.getParameter("cd");
+
+    String username = getUsername(request);
+
+    String dn = "OU=People,O=" + cd;
+    String filter = "username=" + username;
+    return ctx.search(dn, filter, new SearchControls());
+  }
+}
