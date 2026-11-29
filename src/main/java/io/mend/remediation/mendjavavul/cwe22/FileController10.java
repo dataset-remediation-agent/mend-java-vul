@@ -16,6 +16,11 @@ public class FileController10 {
     String filename = request.getParameter("filename");
     try {
       File dictionaryFile = getDictionaryFile(filename);
+      String baseCanonical = new File(BASE_DIRECTORY).getCanonicalPath();
+      String fileCanonical = dictionaryFile.getCanonicalPath();
+      if (!fileCanonical.startsWith(baseCanonical + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: invalid filename.");
+      }
       boolean success = dictionaryFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
