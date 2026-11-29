@@ -27,6 +27,18 @@ public class FileController10 {
   }
 
   private File getDictionaryFile(String filename) {
-    return new File(BASE_DIRECTORY, filename);
+    File baseDir = new File(BASE_DIRECTORY);
+    File targetFile = new File(baseDir, filename);
+    try {
+      String canonicalBase = baseDir.getCanonicalPath();
+      String canonicalTarget = targetFile.getCanonicalPath();
+      if (!canonicalTarget.startsWith(canonicalBase + File.separator)) {
+        throw new IllegalArgumentException("Invalid file path");
+      }
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Invalid file path", e);
+    }
+    return targetFile;
+
   }
 }
