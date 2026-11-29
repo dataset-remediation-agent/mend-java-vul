@@ -38,8 +38,19 @@ public class FileController12 extends HttpServlet {
     }
     String appPath = getServletContext().getRealPath("");
 
-    File dictionaryFile = new File(appPath + File.separator + "pdf" + File.separator + filename);
-    boolean success = dictionaryFile.delete();
+    File baseDir = new File(appPath + File.separator + "pdf");
+    File dictionaryFile = new File(baseDir, filename);
+    boolean success;
+    try {
+      String canonicalBase = baseDir.getCanonicalPath();
+      String canonicalTarget = dictionaryFile.getCanonicalPath();
+      if (!canonicalTarget.startsWith(canonicalBase + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: invalid filename.");
+      }
+      success = dictionaryFile.delete();
+    } catch (java.io.IOException e) {
+      return ResponseEntity.badRequest().body("Error: invalid filename.");
+    }
     if (!success) {
       return ResponseEntity.badRequest().body("Error: could not delete file.");
     }
