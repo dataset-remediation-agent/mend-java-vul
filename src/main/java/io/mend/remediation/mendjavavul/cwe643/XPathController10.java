@@ -34,7 +34,7 @@ public class XPathController10 {
 
         return ResponseEntity.ok("{ \"data\": " + isExist + " }");
       } catch (Exception e) {
-        return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"" + e.getMessage() + "\" }");
+        return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"An internal error occurred. Please contact support.\" }");
       }
     } else {
       return ResponseEntity.badRequest().body("{ \"error\": \"Password is required and cannot be empty\" }");
