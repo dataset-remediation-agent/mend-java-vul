@@ -22,7 +22,7 @@ public class DataController07 {
         User user = (User) objectInputStream.readObject();
         return user.toString();
       } catch (Exception e) {
-        return "Error during deserialization: " + e.getMessage();
+        return "Error during deserialization";
       }
     } else {
       return "No valid data provided";
