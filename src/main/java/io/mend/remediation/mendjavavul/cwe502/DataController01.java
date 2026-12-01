@@ -13,8 +13,11 @@ import java.util.Base64;
 public class DataController01 {
   @GetMapping("/DataController01")
   public String load(@RequestParam String data) throws Exception {
-    byte[] decodedData = Base64.getDecoder().decode(data);
-    String decodedString = new String(decodedData);
-    return decodedString;
+    InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(data));
+    ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
+    java.io.ObjectInputFilter filter = java.io.ObjectInputFilter.Config.createFilter("io.mend.remediation.mendjavavul.cwe502.User;!*");
+    objectInputStream.setObjectInputFilter(filter);
+    User user = (User) objectInputStream.readObject();
+    return user.toString();
   }
 }

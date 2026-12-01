@@ -27,8 +27,8 @@ public class LDAPController15 {
     String pass = request.getParameter("pass");
     String user = request.getParameter("user");
 
-    Object safeUser = Rdn.escapeValue(user);
-    Object safePass = Rdn.escapeValue(pass);
+    String safeUser = user == null ? "" : Rdn.escapeValue(user).toString();
+    String safePass = pass == null ? "" : Rdn.escapeValue(pass).toString();
 
     NamingEnumeration<SearchResult> results =
         ctx.search("ou=system", "(&(uid=" + safeUser + ")(userPassword=" + safePass + "))",

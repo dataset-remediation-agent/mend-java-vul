@@ -20,7 +20,7 @@ public class EchoController12 {
       if (name != null) {
         name = StringEscapeUtils.escapeHtml4(name);
       }
-      String htmlButton = String.format("<button>%s</button>", name);
+      String htmlButton = String.format("<button>%s</button>", name == null ? "" : name);
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
       out.write(htmlButton);

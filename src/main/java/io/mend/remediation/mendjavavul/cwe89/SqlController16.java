@@ -31,12 +31,9 @@ public class SqlController16 {
       ipQuery = "ip LIKE '" + ip + "'";
     }
     try {
-      String sql = "SELECT FROM users WHERE name=? and ip LIKE ? and id=?";
-      PreparedStatement statement = jdbcConnection.prepareStatement(sql);
-      statement.setString(1, "Guy");
-      statement.setString(2, ipQuery.replace("ip LIKE ", ""));
-      statement.setInt(3, 1);
-      statement.execute();
+      String sql = "SELECT FROM users WHERE name='Guy' and " + ipQuery + " and id=1";
+      Statement statement = jdbcConnection.createStatement();
+      statement.execute(sql);
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }

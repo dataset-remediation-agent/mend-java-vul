@@ -21,7 +21,7 @@ public class EchoController07 {
       out.write("<br><br>Echo Server<br>");
       if (name != null && !name.isEmpty()) {
         String encodedName = Encode.forHtml(name);
-        out.write("<button value=\"" + encodedName + "\">My Button</button>");
+        out.write("<button value=" + encodedName + ">My Button</button>");
       } else {
         out.write("<button value=MyButton>My Button</button>");
       }
