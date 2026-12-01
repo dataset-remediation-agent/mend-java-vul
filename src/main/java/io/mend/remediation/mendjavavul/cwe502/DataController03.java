@@ -15,8 +15,17 @@ public class DataController03 {
   public String load(@RequestParam String data) throws Exception {
     if (data != null && !data.isEmpty()) {
       InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(data));
-      ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
-      User user = (User) objectInputStream.readObject();
+      ObjectInputStream filteredStream = new ObjectInputStream(inputStream) {
+        @Override
+        protected Class<?> resolveClass(java.io.ObjectStreamClass desc) throws IOException, ClassNotFoundException {
+          String className = desc.getName();
+          if (!"io.mend.remediation.mendjavavul.cwe502.User".equals(className)) {
+            throw new InvalidClassException("Unauthorized deserialization attempt for class: " + className);
+          }
+          return super.resolveClass(desc);
+        }
+      };
+      User user = (User) filteredStream.readObject();
       return user.toString();
     }
     return "No valid data provided";
