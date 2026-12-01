@@ -21,8 +21,8 @@ public class HibernateController06 {
     String id = request.getParameter("id");
     Session session = sessionFactory.openSession();
     session.getTransaction().begin();
-    String hql = "UPDATE Employee set salary = 100 WHERE id = '" + id + "'";
-    session.createQuery(hql).executeUpdate();
+    String hql = "UPDATE Employee set salary = 100 WHERE id = :id";
+    session.createQuery(hql).setParameter("id", id).executeUpdate();
     session.getTransaction().commit();
     session.close();
   }
