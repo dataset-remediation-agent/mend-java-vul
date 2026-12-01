@@ -1,5 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe502;
 
+import java.io.IOException;
+import java.io.InvalidClassException;
 import java.io.InputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
