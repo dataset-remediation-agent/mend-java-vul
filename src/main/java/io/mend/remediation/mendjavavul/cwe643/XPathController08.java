@@ -1,5 +1,8 @@
 package io.mend.remediation.mendjavavul.cwe643;
 
+import java.util.HashMap;
+import java.util.Map;
+import javax.xml.namespace.QName;
 import javax.xml.xpath.XPathConstants;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,18 +17,21 @@ import java.io.ByteArrayInputStream;
 @RestController
 public class XPathController08 {
 
-  public String getExpression(String password) {
-    return "/users/user[@pass='" + password + "']";
+  public String getExpression() {
+    return "/users/user[@pass=$pass]";
   }
   @GetMapping("/XPathController08")
   public ResponseEntity<String> evaluate(HttpServletRequest request) throws Exception {
     String password = request.getParameter("password");
-    String expression = getExpression(password);
+    String expression = getExpression();
 
     String xmlData = "<users><user pass='pass1'></user><user pass='pass2'></user></users>";
     Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new ByteArrayInputStream(xmlData.getBytes()));
 
     XPath xPath = XPathFactory.newInstance().newXPath();
+    Map<QName, String> variables = new HashMap<>();
+    variables.put(new QName("pass"), password);
+    xPath.setXPathVariableResolver(variables::get);
     boolean isExist = (boolean) xPath.evaluate(expression, doc, XPathConstants.BOOLEAN);
 
     return ResponseEntity.ok("{ \"data\": " + isExist + " }");
