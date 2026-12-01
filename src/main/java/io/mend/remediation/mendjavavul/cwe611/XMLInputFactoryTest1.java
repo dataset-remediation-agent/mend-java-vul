@@ -15,6 +15,7 @@ public class XMLInputFactoryTest1 {
   public String getNamesXMLInputFactory(HttpServletRequest request) {
     String xmlStr = request.getParameter("xmlStr");
     XMLInputFactory factory = XMLInputFactory.newInstance();
+    factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
     StringBuilder nameElementsContent = new StringBuilder();
 
     try {
