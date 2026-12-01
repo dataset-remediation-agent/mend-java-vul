@@ -1,5 +1,6 @@
 package io.mend.remediation.mendjavavul.cwe89;
 
+import java.sql.PreparedStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.servlet.http.HttpServletRequest;
@@ -23,7 +24,9 @@ public class SqlController08 {
     String identifier = request.getParameter("identifier");
     identifier = identifier + ", City";
     try {
-      jdbcConnection.createStatement().execute("SELECT '" + identifier + "' FROM Customers");
+      PreparedStatement statement = jdbcConnection.prepareStatement("SELECT ? FROM Customers");
+      statement.setString(1, identifier);
+      statement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }
