@@ -24,15 +24,19 @@ public class SqlController17 {
     }
     String id = request.getParameter("id");
     String ip = request.getParameter("ip");
-    String sql = "INSERT INTO banned_ip(id, ip) VALUE('" + id + "', '";
-    if (DbConnection.DB_IS_LOCAL_SQLITE) {
-      sql = sql + ip + "')";
-    } else {
-      sql = sql + "0.0.0.0')";
-    }
+    String sql;
     try {
-      Statement statement = jdbcConnection.createStatement();
-      statement.execute(sql);
+      if (DbConnection.DB_IS_LOCAL_SQLITE) {
+        sql = "INSERT INTO banned_ip(id, ip) VALUE(?, ?)";
+      } else {
+        sql = "INSERT INTO banned_ip(id, ip) VALUE(?, '0.0.0.0')";
+      }
+      java.sql.PreparedStatement preparedStatement = jdbcConnection.prepareStatement(sql);
+      preparedStatement.setString(1, id);
+      if (DbConnection.DB_IS_LOCAL_SQLITE) {
+        preparedStatement.setString(2, ip);
+      }
+      preparedStatement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }
