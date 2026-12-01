@@ -24,16 +24,18 @@ public class SqlController16 {
       jdbcConnection = DbConnection.getJDBCConnection();
     }
     String ip = request.getParameter("ip");
-    String ipQuery;
-    if (ip.startsWith("127")) {
-      ipQuery = "ip LIKE '" + ip + ".%'";
-    } else {
-      ipQuery = "ip LIKE '" + ip + "'";
+    if (ip == null) {
+      return ResponseEntity.badRequest().body("Error: missing ip parameter.");
     }
-    try {
-      String sql = "SELECT FROM users WHERE name='Guy' and " + ipQuery + " and id=1";
-      Statement statement = jdbcConnection.createStatement();
-      statement.execute(sql);
+    boolean isLocal = ip.startsWith("127");
+    String sql = "SELECT FROM users WHERE name='Guy' and ip LIKE ? and id=1";
+    try (PreparedStatement statement = jdbcConnection.prepareStatement(sql)) {
+      if (isLocal) {
+        statement.setString(1, ip + ".%");
+      } else {
+        statement.setString(1, ip);
+      }
+      statement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }

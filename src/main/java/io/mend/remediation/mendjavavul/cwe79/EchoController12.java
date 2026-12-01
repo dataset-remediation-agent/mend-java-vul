@@ -24,6 +24,7 @@ public class EchoController12 {
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
       out.write(htmlButton);
+      out.flush();
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }
