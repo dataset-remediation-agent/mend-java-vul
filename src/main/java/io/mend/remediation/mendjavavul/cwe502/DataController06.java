@@ -31,7 +31,7 @@ public class DataController06 {
         return "No valid data provided";
       }
     } catch (Exception e) {
-      return "Error during deserialization: " + e.getMessage();
+      return "Error during deserialization";
     }
   }
 }
