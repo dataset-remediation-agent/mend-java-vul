@@ -23,6 +23,7 @@ public class DataController08 {
 
   private String getUserInput(String data) {
     return data;
+  }
 
   private static final class SafeObjectInputStream extends ObjectInputStream {
 
@@ -31,7 +32,8 @@ public class DataController08 {
     }
 
     @Override
-    protected Class<?> resolveClass(java.io.ObjectStreamClass desc) throws java.io.IOException, ClassNotFoundException {
+    protected Class<?> resolveClass(java.io.ObjectStreamClass desc)
+        throws java.io.IOException, ClassNotFoundException {
       String name = desc.getName();
       if (!"io.mend.remediation.mendjavavul.cwe502.User".equals(name)) {
         throw new java.io.InvalidClassException("Unauthorized deserialization attempt", name);
@@ -39,5 +41,5 @@ public class DataController08 {
       return super.resolveClass(desc);
     }
   }
-  }
+
 }

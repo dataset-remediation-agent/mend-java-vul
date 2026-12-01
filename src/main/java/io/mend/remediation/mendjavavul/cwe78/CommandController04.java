@@ -19,11 +19,11 @@ public class CommandController04 {
 
   @PostMapping("CommandController04")
   public ResponseEntity<String> execute(HttpServletRequest request) throws IOException {
+    String action = request.getParameter("action");
     Set<String> allowedCommands = Set.of("ls", "whoami", "date", "hostname");
     if (action == null || !allowedCommands.contains(action)) {
       throw new IllegalArgumentException("Unauthorized command: " + action);
     }
-    String action = request.getParameter("action");
 
     executeCommand(action);
     return ResponseEntity.ok("{\"message\":\"Command executed\"}");
