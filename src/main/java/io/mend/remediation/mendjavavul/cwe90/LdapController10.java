@@ -40,7 +40,7 @@ public class LdapController10 {
       return result;
 
     } catch (NamingException e) {
-      response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error connecting or querying LDAP: " + e.getMessage());
+      response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error connecting or querying LDAP.");
       return null;
     }
   }
