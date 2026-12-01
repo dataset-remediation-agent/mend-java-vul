@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe79;
 
 import java.io.IOException;
+import org.apache.commons.text.StringEscapeUtils;
 import java.io.PrintWriter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -17,9 +18,10 @@ public class EchoController04 {
 
     try {
       response.setContentType("text/html");
+      String escapedName = StringEscapeUtils.escapeHtml4(name);
       StringBuilder sb = new StringBuilder("<br><br>Echo Server<br>")
           .append("<button value=")
-          .append(name)
+          .append(escapedName)
           .append(">My Button</button>");
       PrintWriter out = response.getWriter();
       out.write(sb.toString());
