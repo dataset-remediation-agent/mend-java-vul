@@ -18,7 +18,9 @@ public class CommandController07 {
   public ResponseEntity<String> execute(HttpServletRequest request) throws IOException {
     String command = getCommand(request);
 
-    CommandLine cmd = CommandLine.parse(command);
+    CommandLine cmd = new CommandLine("sh");
+    cmd.addArgument("-c", false);
+    cmd.addArgument(command, false);
     DefaultExecutor executor = new DefaultExecutor();
     executor.execute(cmd);
 
