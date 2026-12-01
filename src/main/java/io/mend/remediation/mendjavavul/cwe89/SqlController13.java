@@ -24,8 +24,8 @@ public class SqlController13 {
     }
     String ip = request.getParameter("ip");
     String id = request.getParameter("id");
-    String sql = "INSERT INTO banned_ip(id, ip) VALUE('" + id + "', '" + ip + "')";
-    template.execute(sql);
+    String sql = "INSERT INTO banned_ip(id, ip) VALUE(?, ?)";
+    template.update(sql, id, ip);
     return ResponseEntity.ok("inserted");
   }
 
