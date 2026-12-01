@@ -5,6 +5,7 @@ import javax.naming.NamingException;
 import javax.naming.directory.DirContext;
 import javax.naming.directory.SearchControls;
 import javax.naming.directory.SearchResult;
+import javax.naming.ldap.Rdn;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,8 +27,11 @@ public class LDAPController15 {
     String pass = request.getParameter("pass");
     String user = request.getParameter("user");
 
+    Object safeUser = Rdn.escapeValue(user);
+    Object safePass = Rdn.escapeValue(pass);
+
     NamingEnumeration<SearchResult> results =
-        ctx.search("ou=system", "(&(uid=" + user + ")(userPassword=" + pass + "))",
+        ctx.search("ou=system", "(&(uid=" + safeUser + ")(userPassword=" + safePass + "))",
             new SearchControls());
     return results;
   }
