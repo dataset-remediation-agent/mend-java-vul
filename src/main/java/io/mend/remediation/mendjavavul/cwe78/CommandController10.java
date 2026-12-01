@@ -26,7 +26,7 @@ public class CommandController10 {
       } catch (Exception e) {
         return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("{\"error\":\"An error occurred: " + e.getMessage() + "\"}");
+            .body("{\"error\":\"An internal error occurred\"}");
       }
     } else {
       return ResponseEntity
