@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe79;
 
 import java.io.IOException;
+import org.owasp.encoder.Encode;
 import java.io.PrintWriter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -18,7 +19,7 @@ public class EchoController10 {
       response.setContentType("text/html");
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
-      out.write("<button>" + person.firstname + "</button>");
+      out.write("<button>" + Encode.forHtml(person.firstname) + "</button>");
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }
