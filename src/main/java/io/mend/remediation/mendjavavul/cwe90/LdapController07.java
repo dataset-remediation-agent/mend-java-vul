@@ -43,7 +43,7 @@ public class LdapController07 {
         return result;
 
       } catch (NamingException e) {
-        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "LDAP Error: " + e.getMessage());
+        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "An internal LDAP error occurred");
         return null;
       }
     } else {
