@@ -34,7 +34,9 @@ public class XPathController05 {
 
       return ResponseEntity.ok("{ \"data\": " + isExist + " }");
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"" + e.getMessage() + "\" }");
+      // Log the exception server-side instead of exposing internal details in the response
+      e.printStackTrace();
+      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"An unexpected error occurred\" }");
     }
   }
 }
