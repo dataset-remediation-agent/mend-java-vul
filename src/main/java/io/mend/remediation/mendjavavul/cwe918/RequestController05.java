@@ -36,7 +36,7 @@ public class RequestController05 {
       String response = new String(inputStream.readAllBytes());
       return ResponseEntity.ok(response);
     } catch (IOException e) {
-      return ResponseEntity.status(500).body("{\"error\":\"Request failed\", \"details\":\"" + e.getMessage() + "\"}");
+      return ResponseEntity.status(500).body("{\"error\":\"Request failed\", \"details\":\"An internal error occurred\"}");
     }
   }
 }
