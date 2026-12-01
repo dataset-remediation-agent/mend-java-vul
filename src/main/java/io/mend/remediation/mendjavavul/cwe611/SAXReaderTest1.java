@@ -28,6 +28,9 @@ public class SAXReaderTest1 {
   private String unsafe(String xmlString) {
     try {
       SAXReader xmlReader = new SAXReader();
+      xmlReader.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      xmlReader.setFeature("http://xml.org/sax/features/external-general-entities", false);
+      xmlReader.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
       Document document = xmlReader.read(new InputSource(new StringReader(xmlString)));
       Element rootElement = document.getRootElement();
       // Search for the 'name' element
