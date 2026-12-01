@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe90;
 import javax.naming.Context;
 import javax.naming.NamingException;
+import org.springframework.ldap.support.LdapEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import javax.naming.directory.DirContext;
@@ -33,8 +34,11 @@ public class LdapController10 {
     try {
       String username = request.getParameter("username");
       String cd = request.getParameter("cd");
-      String dn = "OU=People,O=" + cd;
-      String filter = "username=" + username;
+      // Encode user inputs to prevent LDAP injection
+      String safeCd = LdapEncoder.nameEncode(cd);
+      String safeUsername = LdapEncoder.filterEncode(username);
+      String dn = "OU=People,O=" + safeCd;
+      String filter = "(username=" + safeUsername + ")";
 
       NamingEnumeration<SearchResult> result = ctx.search(dn, filter, new SearchControls());
       return result;
