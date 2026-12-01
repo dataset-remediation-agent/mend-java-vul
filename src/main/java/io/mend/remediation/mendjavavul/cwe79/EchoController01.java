@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import org.apache.commons.text.StringEscapeUtils;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,7 +19,7 @@ public class EchoController01 {
       response.setContentType("text/html");
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
-      out.write("<button value=" + name + ">My Button</button>");
+      out.write("<button value=\"" + StringEscapeUtils.escapeHtml4(name) + "\">My Button</button>");
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }
