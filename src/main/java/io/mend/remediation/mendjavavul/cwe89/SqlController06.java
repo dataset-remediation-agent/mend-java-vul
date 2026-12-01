@@ -1,5 +1,6 @@
 package io.mend.remediation.mendjavavul.cwe89;
 
+import java.sql.PreparedStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.UUID;
@@ -24,8 +25,11 @@ public class SqlController06 {
     }
     String ip = request.getParameter("ip");
     try {
-      jdbcConnection.createStatement().execute(
-          "INSERT INTO banned_table(id, ip) VALUE('" + ID + "', '" + ip + "')");
+      String sql = "INSERT INTO banned_table(id, ip) VALUE(?, ?)";
+      PreparedStatement preparedStatement = jdbcConnection.prepareStatement(sql);
+      preparedStatement.setString(1, ID);
+      preparedStatement.setString(2, ip);
+      preparedStatement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }
