@@ -19,6 +19,11 @@ public class RedirectController01 {
       logger.error("URL is empty");
       return;
     }
+    if (!url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\") || url.contains("://")
+        || url.matches("(?s).*[\\t\\r\\n].*")) {
+      logger.error("URL is not a local path");
+      return;
+    }
     try {
       response.sendRedirect(url);
     } catch (IOException e) {
