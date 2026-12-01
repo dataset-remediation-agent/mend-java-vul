@@ -13,9 +13,8 @@ import java.util.Base64;
 public class DataController01 {
   @GetMapping("/DataController01")
   public String load(@RequestParam String data) throws Exception {
-    InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(data));
-    ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
-    User user = (User) objectInputStream.readObject();
-    return user.toString();
+    byte[] decodedData = Base64.getDecoder().decode(data);
+    String decodedString = new String(decodedData);
+    return decodedString;
   }
 }
