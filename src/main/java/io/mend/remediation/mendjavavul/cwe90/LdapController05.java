@@ -17,7 +17,8 @@ public class LdapController05 {
     try {
       return ctx.search(dn, filter, new SearchControls());
     } catch (NamingException e) {
-      return "Error in LDAP search: " + e.getMessage();
+      // Avoid exposing internal error details in the response
+      return "Error in LDAP search";
     }
   }
 
