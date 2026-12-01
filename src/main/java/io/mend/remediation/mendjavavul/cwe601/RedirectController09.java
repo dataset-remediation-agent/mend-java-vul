@@ -24,6 +24,10 @@ public class RedirectController09 {
       if (sale) {
         response.sendRedirect("https://www.example.com/sale");
       } else {
+        if (!url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\") || url.contains("://") || url.matches("(?s).*[\t\r\n].*")) {
+          response.sendRedirect("/");
+          return;
+        }
         response.sendRedirect(url);
       }
     } catch (IOException e) {
