@@ -37,7 +37,7 @@ public class XPathController09 {
         return ResponseEntity.badRequest().body("{ \"error\": \"Password not provided\" }");
       }
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"" + e.getMessage() + "\" }");
+      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"An unexpected error occurred\" }");
     }
   }
 }
