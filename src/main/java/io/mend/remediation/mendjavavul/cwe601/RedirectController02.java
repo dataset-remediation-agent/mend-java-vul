@@ -13,6 +13,11 @@ public class RedirectController02 {
   public void sendRedirect(HttpServletRequest request, HttpServletResponse response)
       throws IOException {
     String url = request.getParameter("url");
+    if (url == null || !url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\") || url.contains("://")
+        || url.matches("(?s).*[\\t\\r\\n].*")) {
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "URL is not a local path");
+      return;
+    }
     response.sendRedirect(url);
   }
 }
