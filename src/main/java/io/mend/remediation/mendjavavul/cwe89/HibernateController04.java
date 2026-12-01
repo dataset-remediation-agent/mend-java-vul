@@ -24,12 +24,15 @@ public class HibernateController04 {
     String name = request.getParameter("name");
     Session session = sessionFactory.openSession();
     session.getTransaction().begin();
-    String hql = "UPDATE Employee set salary = 100 WHERE id = '" + id + "' AND name = '" + name + "'";
-    innerUpdate(session, hql);
+    String hql = "UPDATE Employee set salary = 100 WHERE id = :id AND name = :name";
+    innerUpdate(session, hql, id, name);
   }
 
-  public void innerUpdate(Session session, String hqlQuery) {
-    session.createQuery(hqlQuery).executeUpdate();
+  public void innerUpdate(Session session, String hqlQuery, String id, String name) {
+    session.createQuery(hqlQuery)
+        .setParameter("id", id)
+        .setParameter("name", name)
+        .executeUpdate();
     session.getTransaction().commit();
     session.close();
   }
