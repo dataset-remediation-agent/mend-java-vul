@@ -25,7 +25,9 @@ public class SAXReaderTest2 {
 
   private String unsafe(String xmlString) {
     try {
-      Document document = new SAXReader().read(new InputSource(new StringReader(xmlString)));
+      SAXReader saxReader = new SAXReader();
+      saxReader.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      Document document = saxReader.read(new InputSource(new StringReader(xmlString)));
       Element rootElement = document.getRootElement();
       // Search for the 'name' element
       List<Element> nameElements = rootElement.elements("name");
