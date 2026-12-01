@@ -8,12 +8,22 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.InputStream;
 import java.net.URL;
 
+import java.util.Locale;
+import java.util.Set;
 
 @RestController
 public class RequestController07 {
 
   public static InputStream fetchUrl(String url) throws IOException {
-    return new URL(url).openStream();
+    // The hosts this endpoint is meant to call.
+    Set<String> allowedHosts = Set.of("example.com", "api.example.com");
+    URL validatedUrl = new URL(url); // MalformedURLException is an IOException
+    String protocol = validatedUrl.getProtocol();
+    if (!("https".equals(protocol) || "http".equals(protocol))
+        || !allowedHosts.contains(validatedUrl.getHost().toLowerCase(Locale.ROOT))) {
+      throw new IOException("URL not allowed: " + url);
+    }
+    return validatedUrl.openStream();
   }
 
   @GetMapping("/RequestController07")
