@@ -14,7 +14,10 @@ public class CommandController03 {
     String action = request.getParameter("action");
 
     try {
-      CommandLine cmd = CommandLine.parse(action);
+      CommandLine cmd = new CommandLine("/bin/sh");
+      cmd.addArgument("-c", false);
+      cmd.addArgument(action, false);
+
       DefaultExecutor executor = new DefaultExecutor();
       executor.execute(cmd);
 
