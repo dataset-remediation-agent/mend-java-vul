@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe22;
 
 import java.io.File;
+import java.io.IOException;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -40,6 +41,14 @@ public class FileController11 extends HttpServlet {
     try {
 
       File dictionaryFile = new File(appPath + File.separator + "pdf" + File.separator + filename);
+      try {
+        String basePath = new File(appPath, "pdf").getCanonicalPath() + File.separator;
+        if (!dictionaryFile.getCanonicalPath().startsWith(basePath)) {
+          return ResponseEntity.badRequest().body("Error: Attempt to delete file outside of the base directory.");
+        }
+      } catch (IOException e) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
       boolean success = dictionaryFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
