@@ -3,6 +3,7 @@ package io.mend.remediation.mendjavavul.cwe89;
 import java.sql.Connection;
 import javax.servlet.http.HttpServletRequest;
 import java.sql.SQLException;
+import java.sql.PreparedStatement;
 import java.sql.Statement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -24,9 +25,10 @@ public class SqlController15 {
     }
     String ip = request.getParameter("ip");
     try {
-      Statement statement = jdbcConnection.createStatement();
-      String sql = "SELECT FROM users WHERE name='Guy' and ip LIKE '" + ip + ".%'";
-      statement.execute(sql);
+      String sql = "SELECT FROM users WHERE name='Guy' and ip LIKE ?";
+      PreparedStatement statement = jdbcConnection.prepareStatement(sql);
+      statement.setString(1, ip + ".%");
+      statement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }
