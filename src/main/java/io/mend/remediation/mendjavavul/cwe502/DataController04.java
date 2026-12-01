@@ -21,7 +21,7 @@ public class DataController04 {
       User user = (User) objectInputStream.readObject();
       return user.toString();
     } catch (Exception e) {
-      return "Error: " + e.getMessage();
+      return "Error: Failed to load user data";
     }
   }
 }
