@@ -25,10 +25,11 @@ public class SqlController11 {
     String ip = request.getParameter("ip");
     String country = request.getParameter("country");
     try {
-      String sql = "INSERT INTO banned_ip(id, ip, country) VALUE(?, '" + ip + "', ?)";
+      String sql = "INSERT INTO banned_ip(id, ip, country) VALUE(?, ?, ?)";
       PreparedStatement wssPreparedStatement = jdbcConnection.prepareStatement(sql);
       wssPreparedStatement.setString(1, id);
-      wssPreparedStatement.setString(2, country);
+      wssPreparedStatement.setString(2, ip);
+      wssPreparedStatement.setString(3, country);
       wssPreparedStatement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
