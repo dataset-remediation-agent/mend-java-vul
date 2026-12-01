@@ -33,7 +33,7 @@ public class XPathController03 {
       boolean isExist = (boolean) xPath.evaluate(expression, doc, XPathConstants.BOOLEAN);
       return ResponseEntity.ok("{ \"data\": " + isExist + " }");
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"" + e.getMessage() + "\" }");
+      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"An internal error occurred\" }");
     }
   }
 }
