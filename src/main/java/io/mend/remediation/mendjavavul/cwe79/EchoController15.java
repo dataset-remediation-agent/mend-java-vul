@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe79;
 
 import java.io.IOException;
+import org.owasp.encoder.Encode;
 import java.io.PrintWriter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -17,7 +18,7 @@ public class EchoController15 {
   public ResponseEntity<String> echo(HttpServletRequest request, HttpServletResponse response) {
     try {
       response.setContentType("text/html");
-      String htmlButton = String.format("<button>%s %s</button>", request.getParameter("name"), THE_GREAT);
+      String htmlButton = String.format("<button>%s %s</button>", Encode.forHtml(request.getParameter("name")), THE_GREAT);
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
       out.write(htmlButton);
