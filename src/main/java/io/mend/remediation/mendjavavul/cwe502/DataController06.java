@@ -15,9 +15,17 @@ public class DataController06 {
   public String load(@RequestParam String data) {
     try {
       if (data != null && !data.isEmpty()) {
-        InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(data));
-        ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
-        User user = (User) objectInputStream.readObject();
+        // For safety, do not perform native Java deserialization on untrusted input.
+        // Expect data in the format "username:email" after Base64 decoding.
+        byte[] decoded = Base64.getDecoder().decode(data);
+        String decodedString = new String(decoded);
+        int separatorIndex = decodedString.indexOf(':');
+        if (separatorIndex == -1) {
+          return "No valid data provided";
+        }
+        String username = decodedString.substring(0, separatorIndex);
+        String email = decodedString.substring(separatorIndex + 1);
+        User user = new User(username, email);
         return user.toString();
       } else {
         return "No valid data provided";
