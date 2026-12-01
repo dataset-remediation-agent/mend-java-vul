@@ -2,6 +2,7 @@ package io.mend.remediation.mendjavavul.cwe90;
 import javax.naming.Context;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.ldap.support.LdapEncoder;
 import javax.naming.directory.DirContext;
 import javax.naming.directory.SearchControls;
 import javax.naming.directory.SearchResult;
@@ -33,8 +34,11 @@ public class LdapController09 {
       DirContext ctx) throws Exception {
     String username = request.getParameter("username");
     String cd = getDc(request);
-    String dn = "OU=People,O=" + cd;
-    String filter = "username=" + username;
+    // Encode user inputs to prevent LDAP injection
+    String safeCd = LdapEncoder.nameEncode(cd);
+    String safeUsername = LdapEncoder.filterEncode(username);
+    String dn = "OU=People,O=" + safeCd;
+    String filter = "(username=" + safeUsername + ")";
     return ctx.search(dn, filter, new SearchControls());
   }
 }
