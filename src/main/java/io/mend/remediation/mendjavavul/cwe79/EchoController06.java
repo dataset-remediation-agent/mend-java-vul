@@ -17,12 +17,12 @@ public class EchoController06 {
     String name = request.getParameter("name");
     String id = request.getParameter("id");
     String encodedId = Encode.forHtml(id);
-    String nameAndId = name + "-" + encodedId;
+    String nameAndId = Encode.forHtml(name) + "-" + encodedId;
     try {
       response.setContentType("text/html");
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
-      out.write("<button value=" + nameAndId + ">My Button</button>");
+      out.write("<button value=\"" + nameAndId + "\">My Button</button>");
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }
