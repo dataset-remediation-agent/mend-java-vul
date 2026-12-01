@@ -1,5 +1,6 @@
 package io.mend.remediation.mendjavavul.cwe89;
 
+import java.sql.PreparedStatement;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.servlet.http.HttpServletRequest;
@@ -24,8 +25,11 @@ public class SqlController09 {
     }
     String ip = request.getParameter("ip");
     try {
-      String sql = "INSERT INTO banned_ip(id, ip) VALUE('" + DEFAULT_ID + "', '" + ip + "')";
-      jdbcConnection.createStatement().execute(sql);
+      String sql = "INSERT INTO banned_ip(id, ip) VALUE(?, ?)";
+      PreparedStatement statement = jdbcConnection.prepareStatement(sql);
+      statement.setString(1, DEFAULT_ID);
+      statement.setString(2, ip);
+      statement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     } finally {

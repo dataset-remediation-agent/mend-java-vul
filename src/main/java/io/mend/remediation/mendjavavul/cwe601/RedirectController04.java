@@ -16,8 +16,9 @@ public class RedirectController04 {
   @GetMapping(value = "/RedirectController04")
   public void sendRedirect(HttpServletRequest request, HttpServletResponse response) {
     String url = request.getParameter("url");
-    if (url == null || url.isEmpty()) {
-      logger.error("URL is empty");
+    if (url == null || url.isEmpty() || !url.startsWith("/") || url.startsWith("//")
+        || url.startsWith("/\\") || url.contains("://") || url.matches("(?s).*[\\t\\r\\n].*")) {
+      logger.error("URL is empty or not a local path");
       return;
     }
     try {

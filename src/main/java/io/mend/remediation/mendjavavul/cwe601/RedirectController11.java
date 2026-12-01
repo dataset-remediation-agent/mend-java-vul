@@ -17,6 +17,11 @@ public class RedirectController11 {
     String query = request.getQueryString();
     if (query.contains("url")) {
       String url = request.getParameter("url");
+      if (url == null || !url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\")
+          || url.contains("://") || url.matches("(?s).*[\t\r\n].*")) {
+        logger.error("URL is empty or not a local path");
+        return;
+      }
       response.sendRedirect(url);
     } else {
       logger.error("URL is empty");

@@ -22,7 +22,7 @@ public class HibernateController02 {
     String id = request.getParameter("id");
     Session session = sessionFactory.openSession();
     session.getTransaction().begin();
-    session.createQuery("UPDATE Employee set salary = 100 WHERE id = '" + id + "'").executeUpdate();
+    session.createQuery("UPDATE Employee set salary = 100 WHERE id = :id").setParameter("id", id).executeUpdate();
     session.getTransaction().commit();
     session.close();
   }

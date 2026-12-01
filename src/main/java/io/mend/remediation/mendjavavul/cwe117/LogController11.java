@@ -21,7 +21,7 @@ public class LogController11 {
   public int getAge(HttpServletRequest request) {
     String name = request.getParameter("name");
     if (logger.isInfoEnabled()) {
-      logger.info("getAge: " + name);
+      logger.info("getAge: " + String.valueOf(name).replaceAll("[^a-zA-Z0-9 _-]", ""));
     }
     if (nameToAge.containsKey(name)) {
       return nameToAge.get(name);

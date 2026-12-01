@@ -1,5 +1,6 @@
 package io.mend.remediation.mendjavavul.cwe90;
 
+import org.springframework.ldap.support.LdapEncoder;
 import javax.naming.NamingEnumeration;
 import javax.naming.NamingException;
 import javax.naming.directory.SearchControls;
@@ -27,7 +28,8 @@ public class LDAPController12 {
     String pass = request.getParameter("pass");
     String user = "guest";
 
-    String filter = "(&(uid=" + user + ")(userPassword=" + pass + "))";
+    String safePass = LdapEncoder.filterEncode(pass);
+    String filter = "(&(uid=" + user + ")(userPassword=" + safePass + "))";
 
     NamingEnumeration<SearchResult> results = ctx
         .search("ou=system", filter, new SearchControls());

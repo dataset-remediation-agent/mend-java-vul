@@ -14,7 +14,17 @@ public class RedirectController08 {
       throws IOException {
     String url = request.getParameter("url");
     url = addSearchParams(url);
-    response.sendRedirect(url);
+
+    if (url != null
+        && url.startsWith("/")
+        && !url.startsWith("//")
+        && !url.startsWith("/\\")
+        && url.indexOf("://") == -1
+        && !url.matches("(?s).*[\\t\\r\\n].*")) {
+      response.sendRedirect(url);
+    } else {
+      response.sendRedirect("/");
+    }
   }
 
   private static String addSearchParams(String url) {

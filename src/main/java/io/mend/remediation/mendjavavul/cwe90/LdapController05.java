@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import javax.naming.directory.DirContext;
 import javax.naming.directory.SearchControls;
+import org.springframework.ldap.support.LdapEncoder;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.Hashtable;
@@ -17,7 +18,8 @@ public class LdapController05 {
     try {
       return ctx.search(dn, filter, new SearchControls());
     } catch (NamingException e) {
-      return "Error in LDAP search: " + e.getMessage();
+      // Avoid exposing internal error details in the response
+      return "Error in LDAP search";
     }
   }
 
@@ -38,8 +40,10 @@ public class LdapController05 {
     String cd = request.getParameter("cd");
     String username = request.getParameter("username");
 
-    String dn = "OU=People,O=" + cd;
-    String filter = "username=" + username;
+    String safeCd = LdapEncoder.nameEncode(cd);
+    String safeUsername = LdapEncoder.filterEncode(username);
+    String dn = "OU=People,O=" + safeCd;
+    String filter = "(username=" + safeUsername + ")";
     return ldapSearch(ctx, dn, filter);
   }
 }

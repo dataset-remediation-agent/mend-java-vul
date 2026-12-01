@@ -26,7 +26,14 @@ public class FileController10 {
     return ResponseEntity.ok("");
   }
 
-  private File getDictionaryFile(String filename) {
-    return new File(BASE_DIRECTORY, filename);
+  private File getDictionaryFile(String filename) throws java.io.IOException {
+    File baseDir = new File(BASE_DIRECTORY);
+    File targetFile = new File(baseDir, filename);
+    String baseCanonical = baseDir.getCanonicalPath();
+    String targetCanonical = targetFile.getCanonicalPath();
+    if (!targetCanonical.startsWith(baseCanonical + File.separator)) {
+      throw new java.io.IOException("Invalid file path");
+    }
+    return targetFile;
   }
 }

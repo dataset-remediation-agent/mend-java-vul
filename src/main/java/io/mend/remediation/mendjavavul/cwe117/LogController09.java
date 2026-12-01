@@ -24,7 +24,7 @@ public class LogController09 {
     if (nameToAge.containsKey(name)) {
       return nameToAge.get(name);
     } else {
-      logger.error(errorCodes.get(1) + " " + name);
+      logger.error(errorCodes.get(1) + " " + String.valueOf(name).replaceAll("[^a-zA-Z0-9 _-]", ""));
       return -1;
     }
   }

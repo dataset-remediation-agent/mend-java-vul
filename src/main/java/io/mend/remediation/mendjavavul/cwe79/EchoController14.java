@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe79;
 
 import java.io.IOException;
+import org.apache.commons.text.StringEscapeUtils;
 import java.io.PrintWriter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -17,7 +18,7 @@ public class EchoController14 {
       response.setContentType("text/html");
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
-      out.write("<button>" + request.getParameter("name").toUpperCase() + "</button>");
+      out.write("<button>" + StringEscapeUtils.escapeHtml4(request.getParameter("name").toUpperCase()) + "</button>");
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }

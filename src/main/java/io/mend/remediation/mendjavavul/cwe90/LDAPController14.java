@@ -6,6 +6,7 @@ import javax.naming.directory.SearchControls;
 import javax.naming.directory.SearchResult;
 import javax.naming.directory.DirContext;
 import javax.servlet.http.HttpServletRequest;
+import org.springframework.ldap.support.LdapEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -27,7 +28,10 @@ public class LDAPController14 {
     String pass = request.getParameter("pass");
     String user = request.getParameter("user");
     String saltedPassword = pass + "%!";
-    String filter = "(&(uid=" + user + ")(userPassword=" + saltedPassword + "))";
+
+    String safeUser = LdapEncoder.filterEncode(user);
+    String safePassword = LdapEncoder.filterEncode(saltedPassword);
+    String filter = "(&(uid=" + safeUser + ")(userPassword=" + safePassword + "))";
 
     NamingEnumeration<SearchResult> results = ctx
         .search("ou=system", filter, new SearchControls());

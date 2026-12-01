@@ -18,6 +18,12 @@ public class RedirectController06 {
       logger.error("URL is empty");
       return;
     }
+    if (!localPathWithParams.startsWith("/") || localPathWithParams.startsWith("//")
+        || localPathWithParams.startsWith("/\\") || localPathWithParams.contains("://")
+        || localPathWithParams.matches("(?s).*[\\t\\r\\n].*")) {
+      logger.error("URL is not a local path");
+      return;
+    }
     try {
       String path = localPathWithParams.split("\\?")[0];
       response.sendRedirect(path);

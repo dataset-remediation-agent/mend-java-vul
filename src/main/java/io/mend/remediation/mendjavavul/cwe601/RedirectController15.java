@@ -23,6 +23,11 @@ public class RedirectController15 {
     response.setHeader("Pragma", "no-cache");
     response.setHeader("Expires", "0");
     if (isAdded) {
+      if (redirectUrl == null || !redirectUrl.startsWith("/") || redirectUrl.startsWith("//")
+          || redirectUrl.startsWith("/\\") || redirectUrl.contains("://")
+          || redirectUrl.matches("(?s).*[\\t\\r\\n].*")) {
+        redirectUrl = "/";
+      }
       response.sendRedirect(redirectUrl);
     } else {
       // Redirect to an error page or cart page with error message

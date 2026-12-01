@@ -30,9 +30,12 @@ public class LDAPController11 {
 
     String pass = request.getParameter("pass");
     String user = request.getParameter("user");
-    String filter = "(&(uid=" + user + ")(userPassword=" + pass + "))";
 
-    NamingEnumeration<SearchResult> results = ctx.search("ou=system", filter, searchControls);
+    String filter = "(&(uid={0})(userPassword={1}))";
+
+    Object[] filterArgs = new Object[] {user, pass};
+
+    NamingEnumeration<SearchResult> results = ctx.search("ou=system", filter, filterArgs, searchControls);
     return results;
   }
 

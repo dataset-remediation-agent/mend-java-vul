@@ -15,12 +15,31 @@ public class DataController08 {
   public String load(@RequestParam String data) throws Exception {
     String userInput = getUserInput(data);
     InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(userInput));
-    ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
-    User user = (User) objectInputStream.readObject();
-    return user.toString();
+    try (ObjectInputStream objectInputStream = new SafeObjectInputStream(inputStream)) {
+      User user = (User) objectInputStream.readObject();
+      return user.toString();
+    }
   }
 
   private String getUserInput(String data) {
     return data;
   }
+
+  private static final class SafeObjectInputStream extends ObjectInputStream {
+
+    SafeObjectInputStream(InputStream in) throws java.io.IOException {
+      super(in);
+    }
+
+    @Override
+    protected Class<?> resolveClass(java.io.ObjectStreamClass desc)
+        throws java.io.IOException, ClassNotFoundException {
+      String name = desc.getName();
+      if (!"io.mend.remediation.mendjavavul.cwe502.User".equals(name)) {
+        throw new java.io.InvalidClassException("Unauthorized deserialization attempt", name);
+      }
+      return super.resolveClass(desc);
+    }
+  }
+
 }

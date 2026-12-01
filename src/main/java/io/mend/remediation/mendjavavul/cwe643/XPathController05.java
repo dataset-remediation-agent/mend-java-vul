@@ -1,5 +1,8 @@
 package io.mend.remediation.mendjavavul.cwe643;
 
+import java.util.HashMap;
+import java.util.Map;
+import javax.xml.namespace.QName;
 import javax.xml.xpath.XPathConstants;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,13 +25,18 @@ public class XPathController05 {
       String xmlData = "<users><user pass='pass1'></user><user pass='pass2'></user></users>";
       Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(new ByteArrayInputStream(xmlData.getBytes()));
 
-      String expression = "/users/user[@pass='" + password + "']";
       XPath xPath = XPathFactory.newInstance().newXPath();
+      Map<QName, String> variables = new HashMap<>();
+      variables.put(new QName("pass"), password);
+      xPath.setXPathVariableResolver(variableName -> variables.get(variableName));
+      String expression = "/users/user[@pass=$pass]";
       boolean isExist = (boolean) xPath.evaluate(expression, doc, XPathConstants.BOOLEAN);
 
       return ResponseEntity.ok("{ \"data\": " + isExist + " }");
     } catch (Exception e) {
-      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"" + e.getMessage() + "\" }");
+      // Log the exception server-side instead of exposing internal details in the response
+      // (e.g., using a logger); avoid printing stack trace to the response.
+      return ResponseEntity.badRequest().body("{ \"error\": \"An error occurred\", \"details\": \"An unexpected error occurred\" }");
     }
   }
 }

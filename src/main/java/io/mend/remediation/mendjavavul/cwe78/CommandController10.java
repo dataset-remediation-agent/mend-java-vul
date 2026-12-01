@@ -16,7 +16,9 @@ public class CommandController10 {
 
     if (command != null && !command.isEmpty()) {
       try {
-        CommandLine cmd = CommandLine.parse(command);
+        CommandLine cmd = new CommandLine("sh");
+        cmd.addArgument("-c", false);
+        cmd.addArgument(command, false);
         DefaultExecutor executor = new DefaultExecutor();
         executor.execute(cmd);
 
@@ -24,7 +26,7 @@ public class CommandController10 {
       } catch (Exception e) {
         return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("{\"error\":\"An error occurred: " + e.getMessage() + "\"}");
+            .body("{\"error\":\"An internal error occurred\"}");
       }
     } else {
       return ResponseEntity

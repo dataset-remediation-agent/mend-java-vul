@@ -25,7 +25,9 @@ public class SAXBuilderTest2 {
 
   private String unsafe(String xmlString) {
     try {
-      Document document = new SAXBuilder().build(new InputSource(new StringReader(xmlString)));
+      SAXBuilder saxBuilder = new SAXBuilder();
+      saxBuilder.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      Document document = saxBuilder.build(new InputSource(new StringReader(xmlString)));
       Element rootElement = document.getRootElement();
       List<Element> nameElements = rootElement.getChildren("name");
       if (!nameElements.isEmpty()) {

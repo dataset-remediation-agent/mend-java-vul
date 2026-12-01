@@ -2,6 +2,7 @@ package io.mend.remediation.mendjavavul.cwe89;
 
 import javax.servlet.http.HttpServletRequest;
 import java.sql.SQLException;
+import java.sql.PreparedStatement;
 import java.sql.Statement;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -14,15 +15,19 @@ public class SqlController18 {
   public ResponseEntity<String> sqlTest18(HttpServletRequest request) {
     String id = request.getParameter("id");
     String ip = request.getParameter("ip");
-    String sql = "INSERT INTO banned_ip(id, ip) VALUE('" + id + "', '";
+    String sql;
     if (DbConnection.DB_IS_LOCAL_SQLITE) {
-      sql = sql + ip + "')";
+      sql = "INSERT INTO banned_ip(id, ip) VALUE(?, ?)";
     } else {
-      sql = sql + "0.0.0.0')";
+      sql = "INSERT INTO banned_ip(id, ip) VALUE(?, '0.0.0.0')";
     }
     try {
-      Statement statement = DbConnection.getJDBCConnection().createStatement();
-      statement.execute(sql);
+      PreparedStatement statement = DbConnection.getJDBCConnection().prepareStatement(sql);
+      statement.setString(1, id);
+      if (DbConnection.DB_IS_LOCAL_SQLITE) {
+        statement.setString(2, ip);
+      }
+      statement.execute();
     } catch (SQLException exception) {
       return ResponseEntity.badRequest().body("Error: could not execute SQL statement.");
     }

@@ -1,5 +1,6 @@
 package io.mend.remediation.mendjavavul.cwe90;
 
+import javax.naming.ldap.Rdn;
 import javax.naming.NamingException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -32,10 +33,11 @@ public class LdapController02 {
     String username = request.getParameter("username");
 
     if (username != null && !username.isEmpty()) {
-      String dn = "OU=People,O=" + cd;
-      String filter = "username=" + username;
+      String safeCd = (cd != null) ? Rdn.escapeValue(cd).toString() : "";
+      String dn = "OU=People,O=" + safeCd;
+      String filter = "(username={0})";
 
-      NamingEnumeration<SearchResult> result = ctx.search(dn, filter, new SearchControls());
+      NamingEnumeration<SearchResult> result = ctx.search(dn, filter, new Object[]{ username }, new SearchControls());
       return result;
     } else {
       response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Username parameter is missing");

@@ -40,7 +40,7 @@ public class LogController13 {
     User user = new User(name, age);
     users.add(user);
     if (logger.isInfoEnabled()) {
-      logger.info("User added: " + user);
+      logger.info("User added: " + String.valueOf(user).replaceAll("[\r\n]", "_"));
     }
     return true;
   }

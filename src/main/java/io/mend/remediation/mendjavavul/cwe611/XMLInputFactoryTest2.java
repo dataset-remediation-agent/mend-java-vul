@@ -17,8 +17,9 @@ public class XMLInputFactoryTest2 {
     StringBuilder nameElementsContent = new StringBuilder();
 
     try {
-      XMLStreamReader reader = XMLInputFactory.newInstance()
-          .createXMLStreamReader(new StringReader(xmlStr));
+      XMLInputFactory factory = XMLInputFactory.newInstance();
+      factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
+      XMLStreamReader reader = factory.createXMLStreamReader(new StringReader(xmlStr));
 
       while (reader.hasNext()) {
         int event = reader.next();

@@ -16,6 +16,6 @@ public class LogController02 {
   @GetMapping(value = "/LogController02")
   public void greeting(HttpServletRequest request) {
     String name = request.getParameter("name");
-    logger.info("Greeting " + name);
+    logger.info("Greeting " + String.valueOf(name).replaceAll("[^a-zA-Z0-9 _-]", ""));
   }
 }

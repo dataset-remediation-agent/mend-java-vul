@@ -31,7 +31,11 @@ public class DocumentBuilderFactoryController2 {
   private Document unsafe(String xmlString) {
     DocumentBuilder builder;
     try {
-      builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+      DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+      factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      factory.setXIncludeAware(false);
+      factory.setExpandEntityReferences(false);
+      builder = factory.newDocumentBuilder();
       return builder.parse(new InputSource(new StringReader(xmlString)));
     } catch (Exception e) {
       return null;

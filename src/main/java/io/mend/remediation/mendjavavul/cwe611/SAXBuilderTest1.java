@@ -29,6 +29,8 @@ public class SAXBuilderTest1 {
     try {
 
       SAXBuilder saxBuilder = new SAXBuilder();
+      saxBuilder.setProperty("http://javax.xml.XMLConstants/property/accessExternalDTD", "");
+      saxBuilder.setProperty("http://javax.xml.XMLConstants/property/accessExternalSchema", "");
       Document document = saxBuilder.build(new InputSource(new StringReader(xmlString)));
       Element rootElement = document.getRootElement();
       List<Element> nameElements = rootElement.getChildren("name");
