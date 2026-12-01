@@ -21,7 +21,7 @@ public class EchoController05 {
       response.setContentType("text/html");
       PrintWriter out = response.getWriter();
       out.write("<br><br>Echo Server<br>");
-      out.write("<button value=" + name + "-" + encodedId + ">My Button</button>");
+      out.write("<button value=\"" + Encode.forHtml(name) + "-" + encodedId + "\">My Button</button>");
     } catch (IOException e) {
       return ResponseEntity.badRequest().body("Error: error getting writer.");
     }
