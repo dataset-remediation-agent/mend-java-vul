@@ -16,7 +16,13 @@ public class FileController15 {
     String filename = request.getParameter("filename");
     try {
       String tmpdir = System.getProperty("java.io.tmpdir");
-      File dictionaryFile = new File(tmpdir, filename);
+      File baseDir = new File(tmpdir);
+      File dictionaryFile = new File(baseDir, filename);
+      String baseCanonical = baseDir.getCanonicalPath();
+      String targetCanonical = dictionaryFile.getCanonicalPath();
+      if (!targetCanonical.startsWith(baseCanonical + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: invalid filename.");
+      }
       Files.delete(dictionaryFile.toPath());
     } catch (Exception ex) {
       return ResponseEntity.badRequest().body("Error: could not delete file.");
