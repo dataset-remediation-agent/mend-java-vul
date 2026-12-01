@@ -17,6 +17,8 @@ public class DataController07 {
       try {
         InputStream inputStream = new ByteArrayInputStream(Base64.getDecoder().decode(data));
         ObjectInputStream objectInputStream = new ObjectInputStream(inputStream);
+        java.io.ObjectInputFilter filter = java.io.ObjectInputFilter.Config.createFilter("io.mend.remediation.mendjavavul.cwe502.User;!*");
+        objectInputStream.setObjectInputFilter(filter);
         User user = (User) objectInputStream.readObject();
         return user.toString();
       } catch (Exception e) {
