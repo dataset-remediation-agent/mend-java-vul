@@ -24,7 +24,8 @@ public class LogController10 {
       return nameToAge.get(name);
     } else {
       String errorMessage = errorCodes.get(1) + " " + name;
-      logger.error(errorMessage);
+      String safeErrorMessage = errorMessage.replaceAll("[\r\n]", "_");
+      logger.error(safeErrorMessage);
       return -1;
     }
   }
