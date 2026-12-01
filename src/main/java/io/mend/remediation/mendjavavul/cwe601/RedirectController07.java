@@ -18,6 +18,11 @@ public class RedirectController07 {
     sb.append("id=1");
     sb.append("&");
     sb.append("mraid=8");
+    if (url == null || !url.startsWith("/") || url.startsWith("//") || url.startsWith("/\\") || url.contains("://")
+        || url.matches("(?s).*[\\t\\r\\n].*")) {
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST, "URL is not a local path");
+      return;
+    }
     response.sendRedirect(sb.toString());
   }
 }
