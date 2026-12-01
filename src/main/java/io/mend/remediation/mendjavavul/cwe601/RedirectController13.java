@@ -17,7 +17,16 @@ public class RedirectController13 {
     boolean isAuthenticated = authenticate(username, password);
 
     if (isAuthenticated) {
-      response.sendRedirect(redirectUrl);
+      if (redirectUrl != null
+          && redirectUrl.startsWith("/")
+          && !redirectUrl.startsWith("//")
+          && !redirectUrl.startsWith("/\\")
+          && !redirectUrl.contains("://")
+          && !redirectUrl.matches("(?s).*[\\t\\r\\n].*")) {
+        response.sendRedirect(redirectUrl);
+      } else {
+        response.sendRedirect("/");
+      }
     } else {
       // Redirect to login page with error message
       response.sendRedirect("/login?error=true");
