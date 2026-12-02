@@ -26,7 +26,15 @@ public class FileController10 {
     return ResponseEntity.ok("");
   }
 
-  private File getDictionaryFile(String filename) {
-    return new File(BASE_DIRECTORY, filename);
+  private File getDictionaryFile(String filename) throws java.io.IOException {
+    if (filename == null || filename.isEmpty()) {
+      throw new IllegalArgumentException("Invalid filename");
+    }
+    File baseDir = new File(BASE_DIRECTORY).getCanonicalFile();
+    File targetFile = new File(baseDir, filename).getCanonicalFile();
+    if (!targetFile.getPath().startsWith(baseDir.getPath() + File.separator)) {
+      throw new IllegalArgumentException("Invalid filename");
+    }
+    return targetFile;
   }
 }
