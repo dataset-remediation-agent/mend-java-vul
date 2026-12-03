@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe22;
 
 import java.io.File;
+import java.io.IOException;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -37,8 +38,17 @@ public class FileController12 extends HttpServlet {
       filename = filename + ".pdf";
     }
     String appPath = getServletContext().getRealPath("");
-
-    File dictionaryFile = new File(appPath + File.separator + "pdf" + File.separator + filename);
+    File baseDir = new File(appPath + File.separator + "pdf");
+    File dictionaryFile = new File(baseDir, filename);
+    try {
+      String baseCanonicalPath = baseDir.getCanonicalPath();
+      String fileCanonicalPath = dictionaryFile.getCanonicalPath();
+      if (!fileCanonicalPath.startsWith(baseCanonicalPath + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: invalid filename.");
+      }
+    } catch (IOException e) {
+      return ResponseEntity.badRequest().body("Error: could not process filename.");
+    }
     boolean success = dictionaryFile.delete();
     if (!success) {
       return ResponseEntity.badRequest().body("Error: could not delete file.");
