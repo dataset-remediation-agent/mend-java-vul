@@ -14,7 +14,16 @@ public class FileController07 {
   public ResponseEntity<String> deleteFile(HttpServletRequest request) {
     String filename = request.getParameter("filename");
     try {
-      File dictionaryFile = new File(System.getProperty("java.io.tmpdir"), filename);
+      if (filename == null || filename.isEmpty()) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
+      File baseDir = new File(System.getProperty("java.io.tmpdir"));
+      String basePath = baseDir.getCanonicalPath();
+      File dictionaryFile = new File(baseDir, filename);
+      String targetPath = dictionaryFile.getCanonicalPath();
+      if (!targetPath.startsWith(basePath + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
       boolean success = dictionaryFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
