@@ -27,6 +27,14 @@ public class FileController05 {
   }
 
   private boolean innerDetele(File f) {
+    try {
+      String basePath = new File(BASE_DIRECTORY).getCanonicalPath() + File.separator;
+      if (!f.getCanonicalPath().startsWith(basePath)) {
+        return false;
+      }
+    } catch (Exception ex) {
+      return false;
+    }
     return f.delete();
   }
 }
