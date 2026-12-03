@@ -15,7 +15,13 @@ public class FileController08 {
   public ResponseEntity<String> deleteFile(HttpServletRequest request) {
     String filename = getFilename(request);
     try {
-      File dictionaryFile = new File(BASE_DIRECTORY, filename);
+      File baseDir = new File(BASE_DIRECTORY);
+      File dictionaryFile = new File(baseDir, filename);
+      String basePath = baseDir.getCanonicalPath() + File.separator;
+      String targetPath = dictionaryFile.getCanonicalPath();
+      if (!targetPath.startsWith(basePath)) {
+        return ResponseEntity.badRequest().body("Error: invalid filename.");
+      }
       boolean success = dictionaryFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
