@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe22;
 
 import java.io.File;
+import java.io.IOException;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -27,6 +28,16 @@ public class FileController05 {
   }
 
   private boolean innerDetele(File f) {
-    return f.delete();
+    try {
+      File baseDir = new File(BASE_DIRECTORY);
+      String basePath = baseDir.getCanonicalPath();
+      String targetPath = f.getCanonicalPath();
+      if (!targetPath.startsWith(basePath + File.separator)) {
+        return false;
+      }
+      return f.delete();
+    } catch (IOException e) {
+      return false;
+    }
   }
 }
