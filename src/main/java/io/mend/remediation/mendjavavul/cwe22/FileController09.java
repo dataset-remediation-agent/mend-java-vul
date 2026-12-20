@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe22;
 
 import java.io.File;
+import java.nio.file.Path;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -15,8 +16,19 @@ public class FileController09 {
   public ResponseEntity<String> deleteFile(HttpServletRequest request) {
     String filename = request.getParameter("filename");
     try {
-      File dictionaryFile = new File(BASE_DIRECTORY, filename.replace("-", "."));
-      boolean success = dictionaryFile.delete();
+      Path baseDirectory = new File(BASE_DIRECTORY).toPath().toRealPath();
+      String decodedFilename = filename.replace("-", ".");
+      Path name = baseDirectory.getFileSystem().getPath(decodedFilename);
+      if (decodedFilename.isEmpty() || name.getRoot() != null || name.getNameCount() != 1
+          || decodedFilename.equals(".") || decodedFilename.equals("..")) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
+      Path candidate = baseDirectory.resolve(name);
+      Path dictionaryFile = candidate.toRealPath();
+      if (!baseDirectory.equals(dictionaryFile.getParent()) || !candidate.equals(dictionaryFile)) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
+      boolean success = dictionaryFile.toFile().delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
       }
