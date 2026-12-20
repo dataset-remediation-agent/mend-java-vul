@@ -16,7 +16,12 @@ public class FileController09 {
     String filename = request.getParameter("filename");
     try {
       File dictionaryFile = new File(BASE_DIRECTORY, filename.replace("-", "."));
-      boolean success = dictionaryFile.delete();
+      File baseDirectory = new File(BASE_DIRECTORY).getCanonicalFile();
+      File resolvedFile = dictionaryFile.getCanonicalFile();
+      if (!resolvedFile.getPath().startsWith(baseDirectory.getPath() + File.separator)) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
+      boolean success = resolvedFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
       }
