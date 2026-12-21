@@ -1,6 +1,7 @@
 package io.mend.remediation.mendjavavul.cwe22;
 
 import java.io.File;
+import java.nio.file.Files;
 import javax.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -16,7 +17,14 @@ public class FileController09 {
     String filename = request.getParameter("filename");
     try {
       File dictionaryFile = new File(BASE_DIRECTORY, filename.replace("-", "."));
-      boolean success = dictionaryFile.delete();
+      File canonicalBase = new File(BASE_DIRECTORY).getCanonicalFile();
+      File canonicalFile = dictionaryFile.getCanonicalFile();
+      if (canonicalFile.equals(canonicalBase)
+          || !canonicalFile.toPath().startsWith(canonicalBase.toPath())
+          || Files.isSymbolicLink(dictionaryFile.toPath())) {
+        return ResponseEntity.badRequest().body("Error: could not delete file.");
+      }
+      boolean success = canonicalFile.delete();
       if (!success) {
         return ResponseEntity.badRequest().body("Error: could not delete file.");
       }
